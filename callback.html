@@ -1,12 +1,1 @@
-<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>디스코드 로그인 확인</title></head><body><p>디스코드 로그인을 확인하고 있어요.</p><a href="./">입장 화면으로 돌아가기</a>
-<script type="module">
-import {serverOrigin} from './server-config.js';
-const query=new URLSearchParams(location.search);
-history.replaceState(null,'',location.pathname);
-const dest=new URL('/auth/discord/callback',serverOrigin);
-if(dest.protocol==='https:' && query.has('state')){
-  for(const key of ['code','state','iss','error']) if(query.has(key)) dest.searchParams.set(key,query.get(key));
-  location.replace(dest.href);
-}else{document.querySelector('p').textContent='입장 화면에서 로그인을 다시 시작해 주세요.';}
-</script></body></html>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>디스코드 로그인 확인</title></head><body><p id="progress" role="status">디스코드 로그인을 확인하고 있어요.</p><a href="./">공부 노트로 돌아가기</a><script type="module" src="./client.js"></script></body></html>

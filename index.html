@@ -1,13 +1,7 @@
-<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>기여움 스터디 입장</title>
-<style>*{box-sizing:border-box}body{min-height:100svh;margin:0;display:grid;place-items:center;background:#f5f3f9;color:#2c233e;font:16px/1.7 system-ui,sans-serif}main{width:min(440px,calc(100% - 32px));padding:36px;background:white;border:1px solid #e0d9eb;border-radius:18px}small{color:#675487;font-weight:700}h1{margin:10px 0;font-size:33px;letter-spacing:-.07em}p{color:#60576c}a{display:inline-block;border-radius:8px;padding:10px 17px;background:#57427d;color:white;font-weight:650;text-decoration:none}[hidden]{display:none}</style></head>
-<body><main><small>기여움 운영팀 스터디</small><h1>공부 노트 입장</h1><p id="status">허용된 디스코드 계정으로 로그인해 주세요.</p><a id="enter" hidden>디스코드로 로그인</a></main>
-<script type="module">
-import { serverOrigin } from './server-config.js';
-const enter=document.getElementById('enter');
-const backend=new URL(serverOrigin);
-if(backend.protocol==='https:'){
-  enter.href=new URL('/login',backend.origin);
-  enter.hidden=false;
-}else{document.getElementById('status').textContent='로그인 서버 연결을 준비하고 있어요.';}
-</script></body></html>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>기여움 운영능력시험 공부 노트</title><style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f6f5fa;color:#292338;font:16px/1.7 system-ui,sans-serif;word-break:keep-all}main,aside{width:min(480px,calc(100% - 30px));margin:12vh auto 20px;background:white;border:1px solid #e1dce9;border-radius:20px;padding:clamp(22px,4vw,40px);box-shadow:0 12px 50px #3321430b}small{color:#70578e;font-weight:700}h1{font-size:32px;letter-spacing:-.055em;margin:.35em 0}p{color:#5b5468}button{font:inherit;cursor:pointer;background:#584480;color:white;border:0;border-radius:8px;padding:9px 15px}button:disabled{opacity:.55}#bar{display:flex;align-items:center;gap:10px;justify-content:flex-end;padding:6px 16px;background:#31263f;color:white}#bar span{margin-right:auto}#bar button{padding:4px 9px;font-size:14px}aside{margin:18px auto}label{display:block;margin:12px 0}input{font:inherit;width:100%;padding:7px;border:1px solid #c4bdcf;border-radius:5px}ul{padding:0}li{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee}li button{padding:4px 8px;font-size:13px}iframe{border:0;display:block;width:100%;height:calc(100dvh - 48px);background:white}#feedback{color:#5c3f73}
+</style></head><body>
+<div id="bar" hidden><span>기여움 스터디</span><button id="manage" hidden>허용 목록</button><button id="logout">로그아웃</button></div>
+<main id="gate"><small>기여움 운영팀 스터디</small><h1>공부 노트 입장</h1><p id="message" role="status">허용된 디스코드 계정으로 로그인해 주세요.</p><button id="login">디스코드로 로그인</button></main>
+<aside id="admin" hidden><h2>입장 허용 목록</h2><form id="add"><label>디스코드 사용자 ID<input id="member" inputmode="numeric" pattern="[0-9]{17,20}" required></label><button>허용하기</button></form><ul id="members"></ul><details id="setup"><summary>공부 노트 최초 설정</summary><label>개인 PC의 관리자용 최초설정 JSON<input type="file" id="keyfile" accept=".json"></label><button id="install">설정 등록</button></details><p id="feedback" role="status"></p><button id="closeadmin">닫기</button></aside>
+<iframe title="기여움 공부 노트" id="note" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals" hidden></iframe><script type="module" src="./client.js"></script></body></html>
