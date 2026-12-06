@@ -43,7 +43,7 @@ function showTopic(){const id=location.hash.slice(7);if(location.hash.startsWith
 const fontUrl='https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2/PretendardVariable.woff2';
 function fail(e){
   if(e.status===401){
-    clear('session');studio?.stop();
+    clear('session');studio?.clearPrivate();
     if($('workspace')){for(const d of document.querySelectorAll('dialog[open]'))d.close();$('workspace').hidden=true;$('bar').hidden=true;$('gate').hidden=false;$('note').removeAttribute('srcdoc');$('cards').replaceChildren();$('ink').replaceChildren();}
   }
   const dest=$('progress')||($('admin')?.open?$('feedback'):(!$('workspace')?.hidden?($('rooms')&&!$('rooms').hidden?$('roomMsg'):$('guideMsg')):$('message')));if(dest)dest.textContent=e.message;
@@ -150,6 +150,6 @@ else{
   $('manage').onclick=run(openAdmin);$('closeadmin').onclick=()=>$('admin').close();
   $('add').onsubmit=run(async()=>{await api('/allow',{id:$('member').value.trim()});$('member').value='';await list();});
   $('install').onclick=run(async()=>{const f=$('keyfile').files[0];if(!f||f.size>2000)throw Error('관리자용 최초설정 JSON 파일을 선택해 주세요.');await api('/setup',JSON.parse(await f.text()));$('keyfile').value='';$('admin').close();guideLoaded=false;await openGuide();});
-  $('logout').onclick=run(async()=>{studio?.stop();try{await api('/logout');}finally{clear('session');location.replace('./');}});
+  $('logout').onclick=run(async()=>{studio?.clearPrivate();try{await api('/logout');}finally{clear('session');location.replace('./');}});
   if(get('session'))enter().catch(fail);
 }

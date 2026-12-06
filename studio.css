@@ -28,3 +28,65 @@ button:has(.uiIcon),.coverTop{display:inline-flex;align-items:center;justify-con
 .coverSpine{position:absolute;left:9px;top:0;bottom:0;width:3px;border-left:1px solid #ffffff30;border-right:1px solid #061c4750}.coverTop{justify-content:flex-start;gap:6px;font-size:12px;color:#e2eeff;font-weight:600}.coverArt strong{font-size:clamp(35px,4.6vw,58px);line-height:1.08;letter-spacing:-.07em}.coverBottom{border-top:1px solid #a6c1e1;padding-top:10px;color:#dae7f7;font-size:11px}.ribbon{position:absolute;top:0;right:19%;width:12%;height:15%;background:#a0d5ce;clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%)}
 #rooms{width:min(860px,100%);margin:32px auto}.roomHeader{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}.roomHeader h1{font-size:clamp(30px,5vw,44px);margin-bottom:8px}.roomHeader p,#roomMsg,#shareMsg{color:var(--muted);font-size:14px}.roomHeader p{margin:0}.roomHeader button{flex:none}#rooms h2{font-size:20px;margin:22px 0 12px}.roomList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}.roomCard,.inviteRow,.empty{padding:18px 20px;border:1px solid var(--line);border-radius:15px;background:#fff;display:flex;align-items:center;gap:13px;text-align:left}.roomCard{justify-content:flex-start!important}.roomCard>.uiIcon:first-child,.inviteRow>.uiIcon{color:var(--blue)}.roomCard span{flex:1;min-width:0;overflow-wrap:anywhere}.roomCard strong,.roomCard small{display:block}.roomCard small{font-size:12px;font-weight:500;color:var(--muted);margin-top:4px}.roomCard>.uiIcon:last-child{color:#8c9cae;width:16px}.inviteRow{margin:6px 0;flex-wrap:wrap}.inviteRow span{flex:1;min-width:120px}.empty{color:var(--muted);font-size:15px;margin:0}.shelf button.primary{background:var(--blue);color:white;border-color:var(--blue)}#guideMsg:empty,#roomMsg:empty,#shareMsg:empty{display:none}#guide iframe{height:calc(100dvh - 170px);min-height:450px}.boardhead{margin-top:22px}#zoom span{font-size:13px}
 @media(max-width:600px){.roomHeader{align-items:flex-start}.roomHeader p{line-height:1.55}.bookPreview{min-height:280px}.coverArt{width:150px}.tools .uiIcon{width:16px;height:16px}.tools button:has(.uiIcon){gap:3px}.shelf button{font-size:13px}.shelf{gap:5px}#guide iframe{height:calc(100dvh - 148px)}#workspace:has(#guide:not([hidden])){padding:8px 6px 0}.roomHeader .primary{padding:9px 11px}}
+/* The room is a writing desk. Its scrolling surface owns the viewport. */
+body:has(#board:not([hidden])){overflow:hidden}
+body:has(#board:not([hidden]))>.top,#workspace:has(#board:not([hidden]))>.tabs{display:none}
+#board:not([hidden]){position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;height:100dvh;background:#fff;isolation:isolate}
+.deskHeader{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:6px clamp(10px,1.3vw,24px);border-bottom:1px solid var(--line);background:#fff;flex:none}
+.deskHeader .boardhead,.deskHeader .shelf{margin:0}.deskHeader .boardhead{align-items:center;flex-wrap:nowrap;min-width:0;gap:12px}
+.deskHeader .boardhead>div:first-child{min-width:0}.deskHeader .boardhead h1{font-size:clamp(17px,1.6vw,24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.deskHeader .shelf{flex-wrap:nowrap;gap:5px}.deskHeader .shelf button{white-space:nowrap;font-size:13px;padding:6px 9px}
+.deskHeader #people{flex-wrap:nowrap;max-width:24vw;overflow-x:auto}.person{white-space:nowrap}
+#board .paperbox{border:0;border-radius:0;box-shadow:none;min-height:0;flex:1;display:flex;flex-direction:column}
+#board .tools{flex:none;padding:4px clamp(7px,1.3vw,20px);background:#f7f9fc;gap:5px;flex-wrap:nowrap;overflow:auto}
+.format{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:13px;color:#46566a}.format select{border:1px solid #d6deea;background:white;border-radius:7px;padding:4px 6px;color:var(--ink)}
+#scrollPaper{flex:1 1 0;min-height:0;max-height:none;background:#fff;overflow:auto;overscroll-behavior:contain}
+#paper{width:100%;max-width:none;min-height:max(100%,var(--sheet-floor,100vh));height:auto;aspect-ratio:auto;container-type:inline-size;background:#fff;border:0;margin:0}
+#paper[data-mode=pen]{background-color:#fff;background-image:radial-gradient(#d8e1eb 0.8px,transparent 0.9px);background-size:20px 20px}
+#scrollPaper.zoomed #paper{width:max(145%,820px);max-width:none}
+#documentText{position:relative;z-index:1;padding:clamp(18px,2.5cqw,46px) clamp(14px,3.3cqw,70px) 100px;pointer-events:none}
+#ink{z-index:0}#paper[data-mode=pen] #ink{z-index:3}#cards{z-index:2}#pointers{z-index:4}
+#paper[data-mode=text] .docPara,#paper[data-mode=text] #editor{pointer-events:auto}
+#documentText:not(:has(.docPara)):has(#editor[hidden])::before{content:"여기를 눌러 첫 문단을 작성하세요.";color:#68798a;font-size:16px;line-height:1.9}
+#paper:not([data-mode=text]) #documentText::before{display:none}
+.docPara,#editor{position:relative;display:block;width:100%;margin:0 0 .6em;text-align:left}
+.docPara,#draft{color:var(--mark,#25374b);font-family:StudyPretendard,"Malgun Gothic",sans-serif;font-weight:450;font-size:clamp(17px,1.45cqw,28px);letter-spacing:-.015em;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+.docPara{background:transparent;border:0;border-radius:4px;padding:0;cursor:text;min-height:1.85em;user-select:text}
+#paper[data-mode=text] .docPara:hover{background:#f6f9fd;filter:none}
+.docPara[data-style=heading],#editor[data-style=heading] #draft{font-size:clamp(27px,2.5cqw,44px);font-weight:760;line-height:1.38}
+.docPara[data-style=subheading],#editor[data-style=subheading] #draft{font-size:clamp(21px,1.9cqw,34px);font-weight:670;line-height:1.5}
+#draft{display:block;width:100%;min-height:1.9em;max-width:none;resize:none;overflow:hidden;box-sizing:border-box;border:0;border-bottom:1px solid #8cb3e9;border-radius:0;outline:0;padding:0;background:transparent}
+#editMsg:empty{display:none}#editMsg{color:#7b4b22;margin:4px 0;font-size:13px}
+.inlineActions{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin-top:5px}.inlineActions button{padding:5px 11px;font-size:13px}
+#board .foot{flex:none;margin:0;padding:3px 14px;border-top:1px solid var(--line);font-size:12px;color:#5d7187;background:#fbfcfe}
+.srOnly{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:800px){.deskHeader{display:block;padding:5px 9px}.deskHeader .boardhead{justify-content:space-between}.deskHeader .shelf{margin-top:4px;overflow:auto}.deskHeader .shelf button{padding:4px 7px;font-size:12px}.deskHeader .shelf .uiIcon{width:15px;height:15px}.deskHeader #people{max-width:49vw}.deskHeader .person{font-size:11px;padding:2px 6px}#board .tools{gap:1px;padding:3px 5px}.format{font-size:12px}#board .foot{font-size:11px;padding:2px 7px}#board .tools button{flex:none}#documentText{padding-left:12px;padding-right:12px}}
+@media print{
+ @page{size:auto;margin:16mm}
+ body:has(#board:not([hidden])){overflow:visible;background:white}
+ body:has(#board:not([hidden])) :is(.top,.tabs,.deskHeader,.tools,.foot,#retry,#pointers,.inlineActions,#editMsg){display:none!important}
+ body:has(#board:not([hidden])) :is(#workspace,#board,.paperbox,#scrollPaper){position:static;width:100%;height:auto;max-height:none;min-height:0;margin:0;padding:0;overflow:visible;display:block}
+ body:has(#board:not([hidden])) #paper{width:100%;background:#fff;min-height:var(--print-height,0px)}
+ #documentText{padding:2.5cqw 3.3cqw}#documentText::before{display:none!important}.docPara{break-inside:auto;font-size:12pt}#draft{border:0}#ink{overflow:visible}
+}
+#deskMenu>.shelf,.stylePanel{display:flex;align-items:center;gap:5px}
+#deskMenu>summary,#styleMenu>summary{display:none;list-style:none}
+#deskMenu>summary::-webkit-details-marker,#styleMenu>summary::-webkit-details-marker{display:none}
+@media(max-width:800px){
+ .deskHeader{display:flex;min-height:42px;padding:4px 9px;position:relative;z-index:7}.deskHeader .boardhead{flex:1;min-width:0}.deskHeader #people{max-width:32vw}
+ #deskMenu>summary,#styleMenu>summary{display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border-radius:8px;background:#edf2f8;font-size:13px;font-weight:650;white-space:nowrap}
+ #deskMenu>.shelf,#styleMenu>.stylePanel{position:absolute;z-index:8;display:flex;align-items:stretch;background:white;box-shadow:0 6px 24px #19294428;border:1px solid var(--line);border-radius:12px;padding:8px;margin:0}
+ #deskMenu>.shelf{right:7px;top:100%;min-width:170px;flex-direction:column}#deskMenu .shelf button{justify-content:flex-start;padding:8px 10px;font-size:14px}
+ #deskMenu:not([open])>.shelf,#styleMenu:not([open])>.stylePanel{display:none}
+ #styleMenu>.stylePanel{top:100%;left:50%;transform:translateX(-50%);align-items:center;gap:6px}
+ #board .tools{position:relative;overflow:visible;z-index:6;padding:4px 6px;gap:2px}#board .paperbox{overflow:visible}
+}
+#paper[data-mode] #ink,#paper[data-mode] .docPara{touch-action:none}
+#paper.dragging #ink{cursor:grabbing}
+.liveParagraph{pointer-events:none!important;white-space:pre-wrap;border-left:2px solid #70a1ed;padding-left:8px}
+.liveParagraph::before{content:attr(data-writer) " · 입력 중";display:block;color:#3662a4;font:600 11px/1.45 StudyPretendard,sans-serif;letter-spacing:0}
+.underDraft{display:none!important}.remoteStroke{opacity:.86}.pointer{pointer-events:none;z-index:4}
+@media print{.liveParagraph,.remoteStroke{display:none!important}.underDraft{display:block!important}}
+#textAlign,#penWidth{border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);font:inherit;font-size:13px;padding:4px}
+#boldText b{font-weight:850}#paper [data-bold=true],#editor[data-bold=true] #draft{font-weight:780}
+@media(max-width:800px){#styleMenu>.stylePanel{flex-wrap:wrap;min-width:min(300px,92vw);justify-content:center}}
