@@ -3,8 +3,8 @@ const colors={blue:'#1769e8',ink:'#25374b',green:'#11825b',coral:'#bf483b'};
 const labels={blue:'파랑',ink:'먹색',green:'초록',coral:'다홍'};
 const svgNS='http://www.w3.org/2000/svg';
 
-export function createStudio(api,me,onDenied){
-  let book='lobby', since=0, generation=0, timer, active=false, mode='pen', color='blue',cursor=null;
+export function createStudio(api,me,onDenied,onCreated){
+  let book=null, since=0, generation=0, timer, active=false, mode='pen', color='blue',cursor=null;
   let drawing=null,edit=null,retry=null,busy=false,metaTime=0;
   const records=new Map();
   const elements=new Map();
@@ -76,7 +76,7 @@ export function createStudio(api,me,onDenied){
   }
   function clearStroke(){if(drawing){drawing.path.remove();drawing=null;}}
   function stop(){active=false;generation++;clearTimeout(timer);cursor=null;clearStroke();peers([]);}
-  function start(){if(active)return;active=true;poll(++generation);}
+  function start(){if(active||!book)return;active=true;poll(++generation);}
   function selectBook(id){
     stop();book=id;since=0;metaTime=0;records.clear();elements.clear();ink.replaceChildren();cards.replaceChildren();$('books').value=id;
     $('bookTitle').textContent=$('books').selectedOptions[0]?.text||'공부 노트';$('scrollPaper').scrollTop=0;say('노트 여는 중…');start();
@@ -138,19 +138,20 @@ export function createStudio(api,me,onDenied){
     const own=[...records.values()].filter(m=>m.content&&m.author===me.id).sort((a,b)=>b.revision-a.revision)[0];
     if(own)persist({book,id:own.id,base:own.revision,content:null});else say('지울 내 필기가 없어요.');
   };
-  $('zoom').onclick=()=>{const on=$('scrollPaper').classList.toggle('zoomed');$('zoom').setAttribute('aria-pressed',String(on));$('zoom').textContent=on?'맞춤':'확대';};
+  $('zoom').onclick=()=>{const on=$('scrollPaper').classList.toggle('zoomed');$('zoom').setAttribute('aria-pressed',String(on));$('zoom').querySelector('span').textContent=on?'맞춤':'확대';};
   $('books').onchange=e=>{if(available())selectBook(e.target.value);else e.target.value=book;};
-  $('newBook').onclick=()=>{if(!available())return;$('bookName').value='';$('bookMsg').textContent='';$('createBook').showModal();$('bookName').focus();};
+  function beginRoom(title='',topic=''){if(!available())return;$('bookTopic').value=topic;$('bookName').value=title;$('bookMsg').textContent='';$('createBook').showModal();$('bookName').focus();}
+  $('newBook').onclick=()=>beginRoom();
   $('cancelBook').onclick=()=>$('createBook').close();
   let creating;
   $('bookForm').onsubmit=async e=>{
     e.preventDefault();if(busy)return;const title=$('bookName').value.trim();if(!title)return;
-    if(!creating||creating.title!==title)creating={id:crypto.randomUUID(),title};
+    if(!creating||creating.title!==title||creating.topic!==$('bookTopic').value)creating={id:crypto.randomUUID(),title,topic:$('bookTopic').value};
     busy=true;
-    try{const {id}=await api('/studio/create',creating);const {books}=await api('/studio/meta');updateBooks(books);$('createBook').close();creating=null;selectBook(id);}
+    try{const {id}=await api('/studio/create',creating);$('createBook').close();creating=null;onCreated(id);}
     catch(err){if(!failed(err))$('bookMsg').textContent=err.message;}
     finally{busy=false;}
   };
   document.addEventListener('visibilitychange',()=>{if(active&&!document.hidden){stop();start();}});
-  return {start,stop,updateBooks};
+  return {stop,selectBook,updateBooks,beginRoom};
 }

@@ -1,21 +1,87 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>기여움 스터디</title><link rel="stylesheet" href="./studio.css"></head>
 <body>
+<svg id="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" style="display:none"><!-- Lucide v0.468.0
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+--><symbol id="ic-book-open" viewBox="0 0 24 24"><path d="M12 7v14" />
+  <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></symbol><symbol id="ic-notebook-pen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+  <path d="M2 6h4" />
+  <path d="M2 10h4" />
+  <path d="M2 14h4" />
+  <path d="M2 18h4" />
+  <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></symbol><symbol id="ic-pen-line" viewBox="0 0 24 24"><path d="M12 20h9" />
+  <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" /></symbol><symbol id="ic-type" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7" />
+  <line x1="9" x2="15" y1="20" y2="20" />
+  <line x1="12" x2="12" y1="4" y2="20" /></symbol><symbol id="ic-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2" />
+  <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" />
+  <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+  <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /></symbol><symbol id="ic-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" />
+  <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></symbol><symbol id="ic-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" />
+  <line x1="21" x2="16.65" y1="21" y2="16.65" />
+  <line x1="11" x2="11" y1="8" y2="14" />
+  <line x1="8" x2="14" y1="11" y2="11" /></symbol><symbol id="ic-user-round-plus" viewBox="0 0 24 24"><path d="M2 21a8 8 0 0 1 13.292-6" />
+  <circle cx="10" cy="8" r="5" />
+  <path d="M19 16v6" />
+  <path d="M22 19h-6" /></symbol><symbol id="ic-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></symbol><symbol id="ic-library" viewBox="0 0 24 24"><path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" /></symbol><symbol id="ic-plus" viewBox="0 0 24 24"><path d="M5 12h14" />
+  <path d="M12 5v14" /></symbol><symbol id="ic-settings-2" viewBox="0 0 24 24"><path d="M20 7h-9" />
+  <path d="M14 17H5" />
+  <circle cx="17" cy="17" r="3" />
+  <circle cx="7" cy="7" r="3" /></symbol><symbol id="ic-log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+  <polyline points="16 17 21 12 16 7" />
+  <line x1="21" x2="9" y1="12" y2="12" /></symbol><symbol id="ic-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="ic-users-round" viewBox="0 0 24 24"><path d="M18 21a8 8 0 0 0-16 0" />
+  <circle cx="10" cy="8" r="5" />
+  <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /></symbol><symbol id="ic-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" />
+  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol><symbol id="ic-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="ic-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></symbol><symbol id="ic-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" /></symbol><symbol id="ic-list-checks" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4" />
+  <path d="m3 7 2 2 4-4" />
+  <path d="M13 6h8" />
+  <path d="M13 12h8" />
+  <path d="M13 18h8" /></symbol><symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></symbol><symbol id="ic-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+  <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+  <rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="ic-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></symbol><symbol id="ic-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" /></symbol><symbol id="ic-calendar" viewBox="0 0 24 24"><path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M3 10h18" /></symbol><symbol id="ic-book-marked" viewBox="0 0 24 24"><path d="M10 2v8l3-3 3 3V2" />
+  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /></symbol></svg>
 <header class="top"><div class="brand"><i class="logo" aria-hidden="true"></i>기여움 <span>스터디</span></div><div id="bar" hidden><span id="identity"></span><button id="manage" hidden>허용 목록</button><button id="logout">로그아웃</button></div></header>
 <main id="gate" class="landing">
-  <div class="intro"><p class="overline">기여움 운영팀 · 스터디룸</p><h1>같이 공부하는<br><em>우리의 노트.</em></h1><p class="lead">규정을 읽고, 중요한 내용은 한 페이지에.<br>친구들과 펜과 글자로 함께 정리해요.</p><button class="primary big" id="login">디스코드로 로그인 <span aria-hidden="true">↗</span></button><p id="message" role="status">허용된 디스코드 계정으로 입장할 수 있어요.</p></div>
-  <div class="preview" aria-label="공동 노트 사용 예시"><div class="sheet"><div class="binding" aria-hidden="true"></div><div class="sheet-title">스터디 플래너</div><div class="todo"><b>✓</b> 운영 규정 읽기</div><div class="todo"><b>✓</b> 핵심 내용 정리</div><div class="todo"><b>○</b> 같이 복습하기</div><div class="scribble" aria-hidden="true"></div></div><span class="pencil" aria-hidden="true"></span></div>
+  <div class="intro"><p class="overline">기여움 운영팀 학습실</p><h1>운영 규정,<br><em>한 장씩 익혀요.</em></h1><p class="lead">커뮤니티 규칙부터 운영팀 지침까지 읽고 복습하세요.<br>같이 정리할 때는 친구를 필기방으로 초대하세요.</p><button class="primary big" id="login">디스코드로 로그인 <svg class="uiIcon" aria-hidden="true"><use href="#ic-arrow-up-right"></use></svg></button><p id="message" role="status">허용된 디스코드 계정으로 입장할 수 있어요.</p></div>
+  <div class="preview bookPreview" aria-hidden="true"><div class="bookShadow"></div><div class="coverArt"><div class="coverSpine"></div><div class="coverTop"><svg class="uiIcon" aria-hidden="true"><use href="#ic-book-marked"></use></svg> 기여움 운영팀</div><strong>운영<br>규정집</strong><div class="coverBottom">규정 · 지침 · 연습문제</div><i class="ribbon"></i></div></div>
 </main>
 <main id="workspace" hidden>
-<nav class="tabs" aria-label="학습 공간"><button id="openBoard" aria-pressed="true">공동 노트</button><button id="openGuide" aria-pressed="false">규정 공부</button></nav>
-<section id="board"><div class="boardhead"><div><h1 id="bookTitle">모두의 공부 노트</h1></div><div id="people" aria-label="현재 함께 공부하는 사람"></div></div>
-<div class="shelf"><label>노트 <select id="books" aria-label="공부 노트 선택"></select></label><button id="newBook">＋ 새 노트</button></div>
-<div class="paperbox"><div class="tools" role="toolbar" aria-label="필기 도구"><button id="pen" aria-pressed="true">✎ 펜</button><button id="typing" aria-pressed="false">T 글자</button><button id="pan" aria-pressed="false">이동</button><span class="divider"></span><div id="colors" role="group" aria-label="필기 색상"></div><button id="undo" title="내 마지막 필기 지우기" aria-label="내 마지막 필기 지우기">↶</button><button id="zoom" aria-pressed="false" title="노트 확대">확대</button></div>
+<nav class="tabs" aria-label="학습 공간"><button id="openGuide" aria-pressed="true"><svg class="uiIcon" aria-hidden="true"><use href="#ic-book-open"></use></svg>규정 공부</button><button id="openBoard" aria-pressed="false"><svg class="uiIcon" aria-hidden="true"><use href="#ic-notebook-pen"></use></svg>필기방 <small id="inviteCount" hidden></small></button></nav>
+<section id="rooms" hidden><div class="roomHeader"><div><h1>필기방</h1><p>친구를 초대해서 같은 종이에 함께 정리해요.</p></div><button id="newBook" class="primary"><svg class="uiIcon" aria-hidden="true"><use href="#ic-plus"></use></svg>방 만들기</button></div><p id="roomMsg" role="status"></p><div id="invitations"></div><h2>내 필기방</h2><div id="roomList" class="roomList"></div></section>
+<section id="board" hidden><div class="boardhead"><div><h1 id="bookTitle">모두의 공부 노트</h1></div><div id="people" aria-label="현재 함께 공부하는 사람"></div></div>
+<div class="shelf"><select id="books" aria-label="필기방 선택" hidden></select><button id="roomTopic" hidden><svg class="uiIcon" aria-hidden="true"><use href="#ic-book-open"></use></svg>연결된 규정 읽기</button><button id="allRooms"><svg class="uiIcon" aria-hidden="true"><use href="#ic-library"></use></svg>방 목록</button><button id="inviteFriend" class="primary" hidden><svg class="uiIcon" aria-hidden="true"><use href="#ic-user-round-plus"></use></svg>친구 초대</button><button id="shareRoom"><svg class="uiIcon" aria-hidden="true"><use href="#ic-link"></use></svg>방 링크 복사</button><span id="shareMsg" role="status"></span></div>
+<div class="paperbox"><div class="tools" role="toolbar" aria-label="필기 도구"><button id="pen" aria-pressed="true"><svg class="uiIcon" aria-hidden="true"><use href="#ic-pen-line"></use></svg>펜</button><button id="typing" aria-pressed="false"><svg class="uiIcon" aria-hidden="true"><use href="#ic-type"></use></svg>글자</button><button id="pan" aria-pressed="false"><svg class="uiIcon" aria-hidden="true"><use href="#ic-hand"></use></svg>이동</button><span class="divider"></span><div id="colors" role="group" aria-label="필기 색상"></div><button id="undo" title="내 마지막 필기 지우기" aria-label="내 마지막 필기 지우기"><svg class="uiIcon" aria-hidden="true"><use href="#ic-undo-2"></use></svg></button><button id="zoom" aria-pressed="false" title="노트 확대"><svg class="uiIcon" aria-hidden="true"><use href="#ic-zoom-in"></use></svg><span>확대</span></button></div>
 <div id="scrollPaper"><div id="paper" aria-label="공동 필기 용지"><svg id="ink" tabindex="0" role="button" viewBox="0 0 960 1320" aria-label="필기 용지. Enter 키를 누르면 글자 메모를 작성합니다."></svg><div id="cards"></div><div id="pointers" aria-hidden="true"></div></div></div></div>
 <div class="foot"><span id="hint">펜으로 드래그해 필기하세요.</span><span id="sync" role="status"></span></div><button id="retry" hidden>필기 다시 저장</button></section>
-<section id="guide" hidden><p id="guideMsg" role="status"></p><iframe title="기여움 규정 공부" id="note" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals" hidden></iframe></section>
+<section id="guide"><p id="guideMsg" role="status"></p><iframe title="기여움 규정 공부" id="note" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals" hidden></iframe></section>
 </main>
+<dialog id="inviteDialog"><form id="inviteForm"><h2>친구 초대</h2><p>초대받은 친구가 필기방에서 수락하면 같이 쓸 수 있어요.</p><label for="guestId">친구의 디스코드 사용자 ID</label><input id="guestId" inputmode="numeric" pattern="[0-9]{17,20}" required><p id="inviteMsg" role="status"></p><div class="dialogActions"><button type="button" id="closeInvite">닫기</button><button class="primary">초대 보내기</button></div></form></dialog>
 <dialog id="editor"><form id="editForm"><h2 id="editTitle">글자 메모</h2><label for="draft">내용</label><textarea id="draft" maxlength="600" rows="5" required></textarea><p id="editMsg" role="status"></p><div class="dialogActions"><button type="button" id="copyDraft" hidden>새 메모로 저장</button><button type="button" id="cancelEdit">취소</button><button class="primary" id="saveEdit">저장</button></div></form></dialog>
-<dialog id="createBook"><form id="bookForm"><h2>새 공부 노트</h2><label for="bookName">노트 이름</label><input id="bookName" maxlength="60" placeholder="예: 운영 규정 복습" required><p id="bookMsg" role="status"></p><div class="dialogActions"><button id="cancelBook" type="button">취소</button><button class="primary">만들기</button></div></form></dialog>
+<dialog id="createBook"><form id="bookForm"><h2>새 필기방</h2><input type="hidden" id="bookTopic"><label for="bookName">방 이름</label><input id="bookName" maxlength="60" placeholder="예: 운영 규정 복습" required><p id="bookMsg" role="status"></p><div class="dialogActions"><button id="cancelBook" type="button">취소</button><button class="primary">만들기</button></div></form></dialog>
 <dialog id="admin"><h2>입장 허용 목록</h2><form id="add"><label for="member">디스코드 사용자 ID</label><div class="inputRow"><input id="member" inputmode="numeric" pattern="[0-9]{17,20}" required><button class="primary">허용하기</button></div></form><ul id="members"></ul><details id="setup"><summary>규정 자료 최초 설정</summary><label for="keyfile">관리자용 최초설정 JSON</label><input type="file" id="keyfile" accept=".json"><button id="install">설정 등록</button></details><p id="feedback" role="status"></p><button id="closeadmin">닫기</button></dialog>
 <script type="module" src="./client.js"></script></body></html>
