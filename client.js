@@ -1,3 +1,4 @@
+import {createStudio} from './studio.js';
 import {serverOrigin,clientId,callbackUrl} from './server-config.js';
 const $=id=>document.getElementById(id);
 const prefix='giyeoum.study.';
@@ -35,35 +36,50 @@ async function callback(){
   const data=await api('/session',{code:p.get('code'),verifier:flow.verifier});
   set('session',data.session);location.replace('./');
 }
-function showAdminAccess(admin){$('bar').hidden=false;$('manage').hidden=!admin;}
-async function loadNote(){
-  const r=await fetch('./note.json',{cache:'no-store'});
-  if(!r.ok)throw Error('GitHub의 노트 파일을 읽지 못했어요.');
-  const data=await api('/note',await r.json());
-  showAdminAccess(data.admin);$('gate').hidden=true;
-  const frame=$('note');
-  frame.srcdoc=data.html.replace(/<head>/i,'<head><base href="about:srcdoc">')
-    .replace(/<a href="https:\/\//g,'<a target="_blank" rel="noopener noreferrer" href="https://');
-  frame.hidden=false;
+let studio,guideLoaded=false;
+function fail(e){
+  if(e.status===401){
+    clear('session');studio?.stop();
+    if($('workspace')){for(const d of document.querySelectorAll('dialog[open]'))d.close();$('workspace').hidden=true;$('bar').hidden=true;$('gate').hidden=false;$('note').removeAttribute('srcdoc');$('cards').replaceChildren();$('ink').replaceChildren();}
+  }
+  const dest=$('progress')||($('admin')?.open?$('feedback'):(!$('workspace')?.hidden?$('guideMsg'):$('message')));if(dest)dest.textContent=e.message;
+}
+const run=fn=>async e=>{e?.preventDefault();try{await fn(e);}catch(err){fail(err);}};
+async function openGuide(){
+  studio?.stop();$('board').hidden=true;$('guide').hidden=false;
+  $('openGuide').setAttribute('aria-pressed','true');$('openBoard').setAttribute('aria-pressed','false');
+  if(guideLoaded)return;
+  $('guideMsg').textContent='규정 자료를 불러오는 중이에요.';
+  try{
+    const file=await fetch('./note.json',{cache:'no-store'});
+    if(!file.ok)throw Error('규정 파일을 읽지 못했어요. 규정 공부를 눌러 다시 시도해 주세요.');
+    const data=await api('/note',await file.json());
+    const frame=$('note');
+    const theme='<style>body{background:#f7f9fc;color:#182334}.hero,.paper,.rail,.metric{border-radius:18px}.hero{background:#eaf3ff;color:#183e6b}.hero h1,.hero h1 span,.edition,.brand,.rail-title{color:#174d95}.hero p{color:#465e7d}.primary,.brandmark,.cover{background:#1769e8;color:white}.actions .primary,.actions .primary:visited{background:#1769e8;color:white}.secondary,.navlink[aria-current=page]{background:#e8f2ff;color:#115cbb}.hero .edition{color:#174d95}.hero .orb{opacity:.25}a{color:#1664c0}.mast{border:0}.mastin{height:54px}.brandmark{border-radius:10px}</style>';
+    frame.srcdoc=data.html.replace(/<head>/i,'<head><base href="about:srcdoc">').replace('</head>',theme+'</head>').replace(/<a href="https:\/\//g,'<a target="_blank" rel="noopener noreferrer" href="https://');
+    guideLoaded=true;frame.hidden=false;$('guideMsg').textContent='';
+  }catch(e){if(e.status===401){fail(e);return;}$('guideMsg').textContent=e.message;if(e.data?.setup&&e.data.admin){$('setup').open=true;await openAdmin();}}
 }
 async function list(){
   const {members}=await api('/members');$('members').replaceChildren();
   if(!members.length){$('members').textContent='현재 관리자만 입장할 수 있어요.';return;}
   for(const id of members){const li=document.createElement('li'),b=document.createElement('button');li.textContent=id;b.textContent='허용 취소';b.onclick=run(async()=>{await api('/remove',{id});await list();});li.append(b);$('members').append(li);}
 }
-function fail(e){
-  if(e.status===401){clear('session');$('note')?.removeAttribute('srcdoc');if($('bar')){$('bar').hidden=true;$('note').hidden=true;$('admin').hidden=true;$('gate').hidden=false;$('login').hidden=false;}}
-  if(e.data?.setup){showAdminAccess(e.data.admin);$('login').hidden=true;if(e.data.admin){$('admin').hidden=false;$('setup').open=true;list().catch(fail);}}
-  const dest=$('progress')||($('admin')&&!$('admin').hidden?$('feedback'):$('message'));if(dest)dest.textContent=e.message;
+async function openAdmin(){if(!$('admin').open)$('admin').showModal();await list();}
+function openBoard(){
+  $('guide').hidden=true;$('board').hidden=false;$('openBoard').setAttribute('aria-pressed','true');$('openGuide').setAttribute('aria-pressed','false');studio.start();
 }
-const run=fn=>async e=>{e?.preventDefault();try{await fn(e);}catch(err){fail(err);}};
+async function enter(){
+  const {me,admin,books}=await api('/studio/meta');
+  $('identity').textContent=me.name;$('identity').title='@'+me.username;$('bar').hidden=false;$('manage').hidden=!admin;$('gate').hidden=true;$('workspace').hidden=false;
+  studio=createStudio(api,me,fail);studio.updateBooks(books);openBoard();
+}
 if($('progress'))callback().catch(fail);
 else{
-  $('login').onclick=run(login);
-  $('manage').onclick=run(async()=>{$('admin').hidden=false;await list();});
-  $('closeadmin').onclick=()=>{$('admin').hidden=true;};
+  $('login').onclick=run(login);$('openBoard').onclick=openBoard;$('openGuide').onclick=run(openGuide);
+  $('manage').onclick=run(openAdmin);$('closeadmin').onclick=()=>$('admin').close();
   $('add').onsubmit=run(async()=>{await api('/allow',{id:$('member').value.trim()});$('member').value='';await list();});
-  $('install').onclick=run(async()=>{const f=$('keyfile').files[0];if(!f||f.size>2000)throw Error('관리자용 최초설정 JSON 파일을 선택해 주세요.');await api('/setup',JSON.parse(await f.text()));$('keyfile').value='';$('admin').hidden=true;await loadNote();});
-  $('logout').onclick=run(async()=>{try{await api('/logout');}finally{clear('session');location.replace('./');}});
-  if(get('session'))loadNote().catch(fail);
+  $('install').onclick=run(async()=>{const f=$('keyfile').files[0];if(!f||f.size>2000)throw Error('관리자용 최초설정 JSON 파일을 선택해 주세요.');await api('/setup',JSON.parse(await f.text()));$('keyfile').value='';$('admin').close();guideLoaded=false;await openGuide();});
+  $('logout').onclick=run(async()=>{studio?.stop();try{await api('/logout');}finally{clear('session');location.replace('./');}});
+  if(get('session'))enter().catch(fail);
 }
