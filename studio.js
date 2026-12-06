@@ -432,7 +432,19 @@ export function createStudio(api,me,onDenied,onCreated){
   };
   ink.onpointercancel=()=>{clearStroke();finishErase(false);};surface.onpointerleave=()=>{cursor=null;transmit({cursor:null});};
   ink.onclick=e=>{if(mode==='text')openEditor(point(e));};
-  ink.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setMode('text');openEditor([48,48]);}};
+  ink.onkeydown=e=>{
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    e.preventDefault();setMode('text');
+    const r=surface.getBoundingClientRect(),v=$('scrollPaper').getBoundingClientRect();
+    let y=Math.max(24,(v.top-r.top)*960/r.width+24);
+    for(const el of elements.values()){
+      const bottom=el.getBoundingClientRect().bottom;
+      y=Math.max(y,(bottom-r.top)*960/r.width+32);
+    }
+    const pos=[Math.min(920,Math.max(24,Math.round((v.left-r.left)*960/r.width+24))),Math.min(1000000,Math.ceil(y))];
+    expandTo(pos[1]);openEditor(pos);
+    if(r.top+pos[1]*r.width/960>v.bottom-90)form.scrollIntoView({block:'center'});
+  };
   async function stepHistory(reverse){
     if(busy||edit||retry)return;
     const room=book;
