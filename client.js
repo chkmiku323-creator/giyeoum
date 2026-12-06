@@ -1,4 +1,4 @@
-import {createStudio} from './studio.js';
+import {createStudio} from './studio.js?v=ink2';
 import {serverOrigin,clientId,callbackUrl} from './server-config.js';
 const $=id=>document.getElementById(id);
 const prefix='giyeoum.study.';

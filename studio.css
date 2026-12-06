@@ -90,3 +90,25 @@ body:has(#board:not([hidden]))>.top,#workspace:has(#board:not([hidden]))>.tabs{d
 #textAlign,#penWidth{border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);font:inherit;font-size:13px;padding:4px}
 #boldText b{font-weight:850}#paper [data-bold=true],#editor[data-bold=true] #draft{font-weight:780}
 @media(max-width:800px){#styleMenu>.stylePanel{flex-wrap:wrap;min-width:min(300px,92vw);justify-content:center}}
+#paper[data-mode=brush] #ink,#paper[data-mode=erase] #ink{z-index:3}
+#paper[data-mode=erase] #ink{cursor:cell}
+#ink .erasePreview{opacity:.24}
+#paper:has(#cards .anchored) #documentText::before{display:none}
+#cards>.anchored{position:absolute;margin:0;max-width:var(--room);width:max-content;min-width:0}
+#cards>#editor.anchored{width:var(--room);min-width:2ch}
+#cards .anchored.liveParagraph{padding:0;border:0}
+#cards .anchored.liveParagraph::before{position:absolute;bottom:100%;left:0;white-space:nowrap;background:#edf4ff;border-radius:4px;padding:1px 4px}
+#paper [data-underline=true]:not(form),#editor[data-underline=true] #draft{text-decoration:underline;text-underline-offset:.15em}
+#paper .docPara.sized,#editor.sized #draft{font-size:var(--font-scale)}
+#fontSize{border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);font:inherit;font-size:13px;padding:4px}
+#board .tools [hidden]{display:none!important}
+@media(max-width:800px){
+ #board .tools>:is(#pen,#brush,#erase,#typing,#pan){font-size:0;gap:0;padding:7px}
+ #board .tools>:is(#undo,#redo,#zoom){padding:6px}
+ #board .tools .uiIcon{width:17px;height:17px}
+ #board .tools #styleMenu>.stylePanel{min-width:min(330px,95vw)}
+}
+
+#cards>.anchored:is([data-align=center],[data-align=right]){width:var(--room)}
+#paper .docPara.sized,#editor.sized #draft{font-size:max(12px,var(--font-scale))}
+
